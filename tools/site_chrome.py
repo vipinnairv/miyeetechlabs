@@ -23,7 +23,7 @@ def footer(prefix, pages):
     <div class="footer-brand">
       {brand(prefix)}
       <p>Intelligent finance, tax and productivity software for Indian MSMEs, finance professionals and investors.</p>
-      <p class="fineprint">Founded by Vipin Nair. Built in India, privacy-first, and running in your browser.</p>
+      <p class="fineprint">Built in India, privacy-first, and running in your browser.</p>
     </div>
     <nav class="footer-col" aria-label="Footer">
       <h2>Explore</h2>
