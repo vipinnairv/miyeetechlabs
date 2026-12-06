@@ -37,10 +37,52 @@ if (location.hostname === "miyeetechlabs.miyee-india.workers.dev") {
     var mbtn = document.getElementById("menu-toggle");
     var links = document.getElementById("nav-links");
     if (mbtn && links) {
+      var close = function () { links.classList.remove("open"); mbtn.setAttribute("aria-expanded", "false"); };
       mbtn.addEventListener("click", function () {
         var open = links.classList.toggle("open");
         mbtn.setAttribute("aria-expanded", open ? "true" : "false");
       });
+      // Close the phone menu after choosing a link, on Escape, or on a tap outside it.
+      links.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && links.classList.contains("open")) { close(); mbtn.focus(); }
+      });
+      document.addEventListener("click", function (e) {
+        if (links.classList.contains("open") && !links.contains(e.target) && !mbtn.contains(e.target)) close();
+      });
+    }
+
+    // Soft header shadow once the page scrolls, and a back-to-top button on long pages.
+    var nav = document.querySelector(".site-nav");
+    var top = document.createElement("button");
+    top.type = "button"; top.className = "to-top"; top.setAttribute("aria-label", "Back to top"); top.textContent = "↑";
+    top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.body.appendChild(top);
+    var onScroll = function () {
+      if (nav) nav.classList.toggle("scrolled", window.scrollY > 8);
+      top.classList.toggle("show", window.scrollY > 600);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Cards and section headings fade in as they scroll into view (skipped for reduced motion).
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window && !calm) {
+      var items = document.querySelectorAll(".section .card, .section .panel, .section .section-head");
+      if (items.length) {
+        root.classList.add("reveal-on");
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var el = e.target;
+            io.unobserve(el);
+            el.classList.add("in");
+            // Hand control back to the normal hover styles once the fade has played.
+            setTimeout(function () { el.classList.remove("reveal", "in"); }, 600);
+          });
+        }, { rootMargin: "0px 0px -40px 0px", threshold: 0.05 });
+        items.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+      }
     }
   });
 })();
