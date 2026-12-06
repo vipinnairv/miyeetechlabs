@@ -389,7 +389,7 @@ img, svg, video { max-width: 100%; height: auto; }
 .expert-callout {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: center;
 }
-.expert-callout img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: center 18%; box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-solid) 18%, transparent); }
+.expert-callout img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: center; background: linear-gradient(135deg, #f97316, #c2410c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-solid) 18%, transparent); }
 .expert-callout h2 { font-size: 1.35rem; margin-bottom: .3em; }
 .expert-callout p { color: var(--muted); margin: 0; }
 
@@ -468,6 +468,39 @@ img, svg, video { max-width: 100%; height: auto; }
 .filter-status { text-align: center; color: var(--muted); font-size: .88rem; margin: -14px 0 22px; }
 .grid .card[hidden] { display: none; }
 
+/* Automation case studies */
+.case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.case-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.case-head .card-icon { margin: 0; flex: none; }
+.case-head .tag { margin-bottom: 6px; }
+.case-head h3 { margin: 0; }
+.case .case-lead { color: var(--text); font-weight: 600; }
+.case h4 { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 14px 0 6px; }
+.case .meta { margin: 4px 0 14px; }
+.case-teaser { display: block; text-decoration: none; color: var(--text); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.case-teaser h3 { margin: 0 0 6px; color: var(--text); font-size: 1.15rem; }
+.case-teaser p { color: var(--muted); margin: 0 0 10px; }
+.case-teaser .more { color: var(--brand); font-weight: 600; font-size: .9rem; }
+.case-teaser:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--brand-solid) 35%, var(--border)); }
+@media (max-width: 900px) { .case-grid { grid-template-columns: 1fr; } }
+
+/* Header shadow once the page scrolls; back-to-top button; gentle reveal */
+.site-nav { transition: box-shadow .2s ease; }
+.site-nav.scrolled { box-shadow: 0 1px 0 var(--border), 0 8px 24px rgba(15, 23, 42, .08); }
+.to-top {
+  position: fixed; right: 18px; bottom: 18px; z-index: 40;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 1.15rem; cursor: pointer; box-shadow: var(--shadow);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .2s, transform .2s, visibility 0s .2s, border-color .2s;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s, border-color .2s; }
+.to-top:hover { border-color: var(--brand); }
+.reveal-on .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.reveal-on .reveal.in { opacity: 1; transform: none; }
+@media print { .to-top { display: none; } }
+
 /* ---------- 9. Product briefs: showcase, photo grid ---------- */
 .showcase { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-bottom: 40px; }
 .showcase img { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -486,13 +519,13 @@ img, svg, video { max-width: 100%; height: auto; }
 .member { text-align: center; align-items: center; }
 .member::before { left: 50%; right: auto; width: 64px; transform: translateX(-50%); }
 .avatar {
-  width: 112px; height: 112px; border-radius: 50%; margin: 6px auto 18px; overflow: hidden; flex: none;
+  width: 136px; height: 136px; border-radius: 50%; margin: 6px auto 18px; overflow: hidden; flex: none;
   display: grid; place-items: center; color: #fff;
   font-family: var(--font-display); font-weight: 700; font-size: 2.1rem; letter-spacing: .02em;
   background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, var(--brand2)));
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
 }
-.avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .member h3 { font-size: 1.3rem; margin-bottom: 2px; }
 .member .title { color: var(--accent); font-weight: 700; font-size: .92rem; margin: 0 0 14px; flex: none; }
 .member p { text-align: left; font-size: .95rem; }
