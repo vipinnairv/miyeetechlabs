@@ -40,7 +40,7 @@
   <div class="wrap nav-inner">
     <a class="brand" href="index.html"><img class="brand-mark" src="assets/img/brand/mtl-mark.png" alt="" width="42" height="26"><span class="brand-text">Miyee <span>Tech Labs</span></span></a>
     <nav class="nav-tools" aria-label="Main">
-      <ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a href="products.html" aria-current="page">Apps / Tools</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="library.html">Library</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="blog.html">Blog</a></li><li><a href="home.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+      <ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a href="products.html" aria-current="page">Apps / Tools</a></li><li><a href="case-studies.html">Case Studies</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="library.html">Library</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="blog.html">Blog</a></li><li><a href="home.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul>
       <miyee-app-switcher current-app="hub"></miyee-app-switcher>
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme">☀</button>
       <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
@@ -337,53 +337,11 @@
     <div class="section-head">
       <span class="eyebrow">Automation case studies</span>
       <h2>Finance automation built for a real team</h2>
-      <p>Two in-house tools Vipin designed and built for the finance team of an Indian organisation that runs on ERPNext. They are licensed for that organisation's own use, so they are shown here as case studies. Want something similar for your team? <a href="contact.html">Talk to us</a>.</p>
+      <p>Two in-house tools for payments and TDS, built for an Indian finance team running ERPNext.</p>
     </div>
-    <div class="case-grid">
-      <article class="card case c-teal">
-        <div class="case-head">
-          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></span>
-          <div><span class="tag">Payments · ERPNext to Kotak Bank</span><h3>Kotak Pay Converter</h3></div>
-        </div>
-        <p class="case-lead">Turns the ERPNext vendor payment report into a bank-ready Kotak payment file in one step.</p>
-        <h4>The problem</h4>
-        <p>Preparing bulk bank payment files by hand from ERP reports takes time, and one wrong account number, IFSC or date means a rejected or misdirected payment.</p>
-        <h4>What it does</h4>
-        <ul class="feat">
-          <li>Reads the ERPNext Vendor Payment or Expense Claim report and produces Kotak-ready XLS and TXT files</li>
-          <li>Separate FCRA and Non-FCRA modes, with project-wise debit accounts picked up from the ERP cost centre</li>
-          <li>Checks every row before download (debit account, payment date, amount, IFSC and account number) and refuses backdated dates</li>
-          <li>Flags large payments for a second look and drafts the maker-checker approval email</li>
-          <li>A generic mode converts any pre-formatted Kotak sheet into the bank's TXT format</li>
-        </ul>
-        <p class="meta">Runs in the browser · version 1.22</p>
-        <div class="card-actions">
-          <a class="launch" href="https://iimavbank.miyeetechlabs.com/" target="_blank" rel="noopener noreferrer" aria-label="View Kotak Pay Converter (opens in new tab)">View the tool <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="contact.html">Build one for your team</a>
-        </div>
-      </article>
-      <article class="card case c-orange">
-        <div class="case-head">
-          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span>
-          <div><span class="tag">TDS · Monthly working and quarterly return</span><h3>TDS Desk</h3></div>
-        </div>
-        <p class="case-lead">Builds the monthly TDS working and the quarterly TDS return file straight from ERPNext general ledger dumps.</p>
-        <h4>The problem</h4>
-        <p>Every month the TDS working is rebuilt by hand from the ledgers, then pulled together again for the quarterly return, with challans matched one by one.</p>
-        <h4>What it does</h4>
-        <ul class="feat">
-          <li>Reads the FCRA and Non-FCRA GL dumps and prepares the monthly TDS working in Excel</li>
-          <li>Nets reversal entries, asks for the PAN of new suppliers and keeps a supplier PAN master</li>
-          <li>Shows TDS by payment code and the challans to pay, one per entity and nature, with review points and a GL reconciliation</li>
-          <li>Builds the Saral TDS import file for the quarterly return from three monthly workings and last quarter's file</li>
-          <li>Reads challan receipt PDFs to fill in challan details, handles nil or lower deduction entries and reconciles deposited challans</li>
-        </ul>
-        <p class="meta">Runs in the browser · files are read on the device and never uploaded</p>
-        <div class="card-actions">
-          <a class="launch" href="https://iimatdspro.miyeetechlabs.com/#month" target="_blank" rel="noopener noreferrer" aria-label="View TDS Desk (opens in new tab)">View the tool <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="contact.html">Build one for your team</a>
-        </div>
-      </article>
+    <div class="values">
+      <a class="panel case-teaser" href="case-studies.html#kotak-pay-converter"><span class="tag">Payments</span><h3>Kotak Pay Converter</h3><p>ERPNext vendor payment report to a checked, bank-ready Kotak payment file.</p><span class="more">Read the case study →</span></a>
+      <a class="panel case-teaser" href="case-studies.html#tds-desk"><span class="tag">TDS</span><h3>TDS Desk</h3><p>Monthly TDS working and the quarterly return file, straight from the general ledger.</p><span class="more">Read the case study →</span></a>
     </div>
   </div>
 </section>
@@ -406,7 +364,7 @@
     </div>
     <nav class="footer-col" aria-label="Footer">
       <h2>Explore</h2>
-      <ul><li><a href="index.html">Home</a></li><li><a href="products.html">Apps / Tools</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="library.html">Library</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="blog.html">Blog</a></li><li><a href="home.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+      <ul><li><a href="index.html">Home</a></li><li><a href="products.html">Apps / Tools</a></li><li><a href="case-studies.html">Case Studies</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="library.html">Library</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="blog.html">Blog</a></li><li><a href="home.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul>
     </nav>
     <div class="footer-col">
       <h2>Connect</h2>
