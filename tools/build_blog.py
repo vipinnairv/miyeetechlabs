@@ -186,7 +186,7 @@ def main():
 <section class="page-head">
   <div class="wrap">
     <span class="badge">BLOG</span>
-    <h1>News and <span style="color:var(--brand)">updates</span></h1>
+    <h1>News and <span class="text-brand">updates</span></h1>
     <p>Updates on new tools and guides, practical notes on tax and compliance, and tips for getting the most from Miyee Tech Labs.</p>
   </div>
 </section>
